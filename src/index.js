@@ -7,8 +7,7 @@
 
 import actions from "@cocreate/actions";
 import "@cocreate/element-prototype";
-import { render } from "@cocreate/render";
-import { clearError, errorTargets, renderErrors } from "./messages.js";
+import { clearError, errorTargets, renderErrors, renderNotifications } from "./messages.js";
 import { matches } from "./validations/matches.js";
 import { value } from "./validations/value.js";
 
@@ -102,11 +101,14 @@ async function validate(action) {
         }
     } catch (error) {
         action.abort();
-        render({
-            selector: '[template~="notification"]',
-            data: [{ type: "validate", status: "error", success: false,
-                message: error.message || "Unable to validate the form. Please try again." }]
-        });
+        renderNotifications([
+            {
+                type: "validate",
+                status: "error",
+                success: false,
+                message: error.message || "Unable to validate the form. Please try again."
+            }
+        ]);
     }
 }
 

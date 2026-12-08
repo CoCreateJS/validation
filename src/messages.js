@@ -1,5 +1,14 @@
-import { render } from "@cocreate/render";
+import { queryElements } from "@cocreate/utils";
+import "@cocreate/render";
 import "@cocreate/element-prototype";
+
+export function renderNotifications(data) {
+	const templates = queryElements({
+		element: document,
+		selector: '[template~="notification"]'
+	});
+	for (const template of templates) template.render?.(data);
+}
 
 export function errorTargets(element) {
     const root = element.getRootNode();
@@ -38,6 +47,6 @@ export function renderErrors({ data }) {
         }
     }
     if (notifications.length) {
-        render({ selector: '[template~="notification"]', data: notifications });
+        renderNotifications(notifications);
     }
 }
