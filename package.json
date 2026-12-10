@@ -1,6 +1,6 @@
 {
   "name": "@cocreate/validation",
-  "version": "3.0.1",
+  "version": "3.0.2",
   "description": "Declarative browser form validation component for applying reusable input rules and reporting validation state through HTML attributes or JavaScript.",
   "keywords": [
     "javascript",
