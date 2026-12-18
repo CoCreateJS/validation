@@ -6,7 +6,7 @@
  ********************************************************************************/
 
 import actions from "@cocreate/actions";
-import "@cocreate/element-prototype";
+import "@cocreate/elements";
 import { clearError, errorTargets, renderErrors, renderNotifications } from "./messages.js";
 import { matches } from "./validations/matches.js";
 import { value } from "./validations/value.js";

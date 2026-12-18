@@ -1,6 +1,6 @@
 import { queryElements } from "@cocreate/utils";
 import "@cocreate/render";
-import "@cocreate/element-prototype";
+import "@cocreate/elements";
 
 export function renderNotifications(data) {
 	const templates = queryElements({
