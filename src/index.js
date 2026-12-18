@@ -5,7 +5,7 @@
  * SPDX-License-Identifier: MIT
  ********************************************************************************/
 
-import actions from "@cocreate/actions";
+import { actions } from "@cocreate/elements";
 import "@cocreate/elements";
 import { clearError, errorTargets, renderErrors, renderNotifications } from "./messages.js";
 import { matches } from "./validations/matches.js";

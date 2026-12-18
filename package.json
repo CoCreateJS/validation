@@ -38,7 +38,6 @@
   },
   "main": "./src/index.js",
   "dependencies": {
-    "@cocreate/actions": "^3.0.2",
     "@cocreate/elements": "^3.1.1",
     "@cocreate/render": "^3.1.1",
     "@cocreate/utils": "^3.2.0"
@@ -47,7 +46,6 @@
     "@cocreate/webpack": "^3.0.2"
   },
   "allowScripts": {
-    "@cocreate/actions@1.21.4": true,
     "@cocreate/api@1.22.5": true,
     "@cocreate/config@1.13.4": true,
     "@cocreate/elements@1.42.9": true,
