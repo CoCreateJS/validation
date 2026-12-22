@@ -39,6 +39,7 @@ async function validateRequired(resolvedValue, options = {}) {
         action, matches() {}, unique() {}, value() {}, clearError() {},
         errorTargets: () => [],
         renderErrors: ({ data }) => result.errors.push(...data),
+        renderNotifications: data => result.errors.push(...data),
         render: ({ data }) => result.errors.push(...data)
     });
     await vm.runInContext(`${code}\nvalidate(action);`, context);

@@ -21,11 +21,11 @@ validations.set("matches", matches);
 validations.set("valid", validState);
 validations.set("validate", value);
 
-function validState(elements, report = renderErrors) {
+async function validState(elements, report = renderErrors) {
     const failedElements = elements.filter(element => element.getAttribute("valid") === "false");
 
     if (failedElements.length) {
-        report({
+        await report({
             data: failedElements.map(element => ({
                 type: "valid",
                 status: "error",
@@ -69,16 +69,16 @@ async function validate(action) {
                 }
             }
             if (failed.size) {
-                for (const element of elements) markValidity(element, !failed.has(element));
+                for (const element of elements) await markValidity(element, !failed.has(element));
                 action.abort();
                 const first = failed.values().next().value;
-                renderErrors({
+                await renderErrors({
                     data: [...failed].map(element => ({
                         type: "validate", status: "error", success: false,
                         message: element.validationMessage || "A value is required.", elements: [element]
                     }))
                 });
-                if (errorTargets(first).length) first.focus();
+                if ((await errorTargets(first)).length) first.focus();
                 else first.reportValidity?.();
                 return;
             }
@@ -91,10 +91,10 @@ async function validate(action) {
             const failures = await validator(targets, ({ data }) => errors.push(...data));
             if (failures) for (const element of failures) failed.add(element);
         }
-        for (const element of elements) markValidity(element, !failed.has(element));
+        for (const element of elements) await markValidity(element, !failed.has(element));
         if (failed.size) {
             action.abort();
-            renderErrors({ data: errors });
+            await renderErrors({ data: errors });
             failed.values().next().value.focus?.();
         } else {
             action.end();
@@ -112,11 +112,11 @@ async function validate(action) {
     }
 }
 
-function markValidity(element, valid) {
+async function markValidity(element, valid) {
     const state = String(valid);
     element.setAttribute("validation", state);
     element.setAttribute("aria-invalid", String(!valid));
-    if (valid) clearError(element);
+    if (valid) await clearError(element);
 }
 
 actions.init({ name: "validate", callback: validate });
